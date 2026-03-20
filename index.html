@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HajjiApps – Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f0eb;
+      --bg2: #ede8e1;
+      --surface: #ffffff;
+      --surface2: #faf7f4;
+      --border: rgba(0,0,0,.08);
+      --shadow: rgba(0,0,0,.06);
+      --ink: #1a1208;
+      --ink2: #4a3f32;
+      --muted: #9a8f83;
+      --amber: #f59e0b;
+      --amber-light: #fde68a;
+      --amber-dark: #b45309;
+      --coral: #f97316;
+      --sky: #0ea5e9;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --radius: 24px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* background shapes */
+    .bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .shape { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .35; }
+    .s1 { width: 600px; height: 600px; background: #fde68a; top: -200px; right: -150px; }
+    .s2 { width: 400px; height: 400px; background: #fed7aa; bottom: 100px; left: -100px; }
+    .s3 { width: 300px; height: 300px; background: #bfdbfe; bottom: 300px; right: 100px; opacity: .2; }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(0,0,0,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.03) 1px,transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* nav */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 52px; height: 68px;
+      background: rgba(245,240,235,.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -.03em; display: flex; align-items: center; gap: 10px; }
+    .logo-icon { width: 34px; height: 34px; background: var(--ink); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+    .logo span { color: var(--amber); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-tag { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-dark); background: var(--amber-light); border-radius: 99px; padding: 5px 14px; }
+    .nav-email { font-size: .82rem; color: var(--muted); text-decoration: none; }
+    .nav-email:hover { color: var(--ink); }
+
+    /* hero */
+    .hero {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 90px 52px 60px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      animation: fadeUp .7s ease both;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--amber-dark); background: var(--amber-light);
+      border-radius: 99px; padding: 6px 16px; margin-bottom: 24px;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+    .hero h1 {
+      font-size: clamp(2.8rem,5vw,4.4rem); font-weight: 800;
+      line-height: 1.05; letter-spacing: -.04em; margin-bottom: 20px;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero p { font-size: 1.05rem; font-weight: 300; line-height: 1.75; color: var(--ink2); max-width: 380px; margin-bottom: 36px; }
+    .hero-cta { display: flex; align-items: center; gap: 14px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Outfit',sans-serif; font-size: .9rem; font-weight: 600; border-radius: 99px; padding: 13px 26px; cursor: pointer; text-decoration: none; transition: all .22s; border: none; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: #2d2010; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+    .btn-ghost { background: transparent; color: var(--ink2); border: 1.5px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--ink2); color: var(--ink); }
+
+    /* hero right */
+    .hero-right { display: flex; flex-direction: column; gap: 14px; animation: fadeUp .8s .2s ease both; }
+    .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-card { background: var(--surface); border-radius: 20px; padding: 24px 22px; border: 1px solid var(--border); box-shadow: 0 4px 20px var(--shadow); }
+    .stat-num { font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
+    .stat-label { font-size: .8rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .stat-card.dark { background: var(--ink); }
+    .stat-card.dark .stat-num { color: var(--amber); }
+    .stat-card.dark .stat-label { color: rgba(255,255,255,.4); }
+    .status-bar { background: var(--surface); border-radius: 16px; padding: 16px 20px; border: 1px solid var(--border); box-shadow: 0 4px 20px var(--shadow); display: flex; align-items: center; gap: 14px; }
+    .status-dot-wrap { width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .status-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--emerald); animation: pulse 2s infinite; }
+    .status-text-main { font-size: .9rem; font-weight: 600; }
+    .status-text-sub { font-size: .78rem; font-weight: 300; color: var(--muted); }
+
+    /* section */
+    .section { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 52px 80px; }
+    .section-head { margin-bottom: 36px; }
+    .section-title { font-size: 1.8rem; font-weight: 800; letter-spacing: -.03em; margin-bottom: 6px; }
+    .section-sub { font-size: .92rem; font-weight: 300; color: var(--muted); }
+
+    /* support cards */
+    .support-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .support-card {
+      background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+      padding: 36px 30px 30px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 4px 24px var(--shadow); transition: all .25s; position: relative; overflow: hidden;
+      animation: fadeUp .6s ease both;
+    }
+    .support-card:nth-child(2){animation-delay:.1s}
+    .support-card:nth-child(3){animation-delay:.2s}
+    .support-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.1); }
+    .accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 24px 24px 0 0; }
+    .icon-wrap { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .support-card h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em; }
+    .support-card p { font-size: .88rem; line-height: 1.65; color: var(--ink2); font-weight: 300; flex: 1; }
+    .card-btn { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; border-radius: 99px; padding: 10px 20px; text-decoration: none; transition: all .2s; margin-top: 6px; width: fit-content; }
+
+    .c-email .accent-bar { background: linear-gradient(90deg, var(--amber), var(--coral)); }
+    .c-email .icon-wrap { background: #fff7ed; }
+    .c-email .card-btn { background: #fff7ed; color: var(--amber-dark); }
+    .c-email .card-btn:hover { background: var(--amber); color: #fff; }
+
+    .c-privacy .accent-bar { background: linear-gradient(90deg, var(--sky), var(--violet)); }
+    .c-privacy .icon-wrap { background: #eff6ff; }
+    .c-privacy .card-btn { background: #eff6ff; color: #1d4ed8; }
+    .c-privacy .card-btn:hover { background: var(--sky); color: #fff; }
+
+    .c-terms .accent-bar { background: linear-gradient(90deg, var(--emerald), var(--sky)); }
+    .c-terms .icon-wrap { background: #ecfdf5; }
+    .c-terms .card-btn { background: #ecfdf5; color: #065f46; }
+    .c-terms .card-btn:hover { background: var(--emerald); color: #fff; }
+
+    /* features */
+    .features-strip { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .feature-item { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px 22px; box-shadow: 0 2px 12px var(--shadow); transition: transform .2s; animation: fadeUp .6s ease both; }
+    .feature-item:nth-child(2){animation-delay:.08s}
+    .feature-item:nth-child(3){animation-delay:.16s}
+    .feature-item:nth-child(4){animation-delay:.24s}
+    .feature-item:hover { transform: translateY(-3px); }
+    .feature-emoji { font-size: 1.6rem; margin-bottom: 12px; }
+    .feature-title { font-size: .92rem; font-weight: 700; margin-bottom: 4px; }
+    .feature-desc { font-size: .8rem; font-weight: 300; color: var(--muted); line-height: 1.55; }
+
+    /* faq */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; box-shadow: 0 2px 12px var(--shadow); cursor: pointer; transition: all .2s; animation: fadeUp .5s ease both; }
+    .faq-item:nth-child(2){animation-delay:.06s}
+    .faq-item:nth-child(3){animation-delay:.12s}
+    .faq-item:nth-child(4){animation-delay:.18s}
+    .faq-item:nth-child(5){animation-delay:.24s}
+    .faq-item:nth-child(6){animation-delay:.30s}
+    .faq-item:hover { border-color: rgba(0,0,0,.14); }
+    .faq-item.open { border-color: var(--amber); }
+    .faq-q { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; font-size: .92rem; font-weight: 600; }
+    .faq-toggle { width: 26px; height: 26px; border-radius: 50%; background: var(--bg2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all .3s; }
+    .faq-item.open .faq-toggle { background: var(--amber); transform: rotate(45deg); }
+    .faq-a { font-size: .85rem; font-weight: 300; color: var(--ink2); line-height: 1.65; max-height: 0; overflow: hidden; transition: max-height .35s, padding .35s; }
+    .faq-item.open .faq-a { max-height: 160px; padding-top: 14px; }
+
+    /* cta */
+    .cta-banner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 52px 80px; }
+    .cta-inner { background: var(--ink); border-radius: 28px; padding: 56px 60px; display: flex; align-items: center; justify-content: space-between; gap: 40px; overflow: hidden; position: relative; }
+    .cta-inner::before { content: ''; position: absolute; width: 400px; height: 400px; background: radial-gradient(circle,rgba(245,158,11,.25),transparent 70%); top: -100px; right: -80px; pointer-events: none; }
+    .cta-title { font-size: 2rem; font-weight: 800; letter-spacing: -.04em; color: #fff; line-height: 1.1; }
+    .cta-title span { color: var(--amber); }
+    .cta-desc { font-size: .92rem; font-weight: 300; color: rgba(255,255,255,.5); margin-top: 8px; }
+    .btn-amber { background: var(--amber); color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+    .btn-amber:hover { background: #fbbf24; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(245,158,11,.4); }
+
+    /* footer */
+    footer { position: relative; z-index: 1; background: var(--ink); color: rgba(255,255,255,.4); text-align: center; padding: 32px 24px; font-size: .82rem; font-weight: 300; }
+    footer a { color: var(--amber); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-inner { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .sep { opacity: .2; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:900px){
+      nav{padding:0 24px}
+      .hero{grid-template-columns:1fr;padding:60px 24px 40px;gap:40px}
+      .section{padding:0 24px 60px}
+      .support-grid{grid-template-columns:1fr}
+      .features-strip{grid-template-columns:1fr 1fr}
+      .faq-grid{grid-template-columns:1fr}
+      .cta-banner{padding:0 24px 60px}
+      .cta-inner{flex-direction:column;padding:40px 32px;text-align:center}
+    }
+    @media(max-width:600px){
+      .features-strip{grid-template-columns:1fr}
+      .hero-cta{flex-direction:column;align-items:flex-start}
+      .nav-email{display:none}
+    }
+
+    /* ── Modal overlay ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(26,18,8,.55);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: #fff;
+      border-radius: 28px;
+      width: 100%; max-width: 680px;
+      max-height: 85vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 40px 100px rgba(0,0,0,.2);
+      transform: translateY(24px) scale(.97);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+      overflow: hidden;
+    }
+    .modal-overlay.active .modal { transform: translateY(0) scale(1); }
+
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 32px 20px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .modal-header-left { display: flex; align-items: center; gap: 14px; }
+    .modal-icon { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+    .modal-icon.blue { background: #eff6ff; }
+    .modal-icon.green { background: #ecfdf5; }
+    .modal-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; }
+    .modal-date { font-size: .78rem; font-weight: 300; color: var(--muted); margin-top: 2px; }
+
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg2); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--ink2);
+      transition: background .2s, transform .2s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: #e0d8d0; transform: rotate(90deg); }
+
+    .modal-tabs {
+      display: flex; gap: 0;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .modal-tab {
+      font-size: .82rem; font-weight: 600; color: var(--muted);
+      padding: 14px 18px; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .2s; white-space: nowrap;
+      background: none; border-left: none; border-right: none; border-top: none;
+    }
+    .modal-tab.active { color: var(--ink); border-bottom-color: var(--amber); }
+    .modal-tab:hover { color: var(--ink); }
+
+    .modal-body {
+      overflow-y: auto; padding: 32px;
+      flex: 1;
+    }
+    .modal-body::-webkit-scrollbar { width: 5px; }
+    .modal-body::-webkit-scrollbar-track { background: transparent; }
+    .modal-body::-webkit-scrollbar-thumb { background: #ddd; border-radius: 99px; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .doc-section { margin-bottom: 28px; }
+    .doc-section:last-child { margin-bottom: 0; }
+    .doc-h { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .doc-h-num {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: var(--amber-light); color: var(--amber-dark);
+      font-size: .72rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .doc-p { font-size: .875rem; font-weight: 300; line-height: 1.75; color: var(--ink2); margin-bottom: 8px; }
+    .doc-ul { padding-left: 18px; margin-bottom: 8px; }
+    .doc-ul li { font-size: .875rem; font-weight: 300; line-height: 1.7; color: var(--ink2); margin-bottom: 4px; }
+
+    .doc-highlight {
+      background: var(--bg2); border-left: 3px solid var(--amber);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px; margin: 12px 0;
+      font-size: .855rem; font-weight: 400; color: var(--ink2); line-height: 1.65;
+    }
+
+    .modal-footer {
+      padding: 18px 32px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+      background: var(--surface2);
+    }
+    .modal-footer-text { font-size: .8rem; font-weight: 300; color: var(--muted); }
+    .modal-footer-text a { color: var(--amber-dark); text-decoration: none; }
+    .modal-footer-text a:hover { text-decoration: underline; }
+    .btn-sm { font-size: .82rem; padding: 9px 20px; }
+
+    @media(max-width:600px){
+      .modal { border-radius: 20px; }
+      .modal-header { padding: 22px 22px 16px; }
+      .modal-body { padding: 22px; }
+      .modal-tabs { padding: 0 22px; }
+      .modal-footer { padding: 16px 22px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-shapes">
+  <div class="shape s1"></div>
+  <div class="shape s2"></div>
+  <div class="shape s3"></div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">🚀</div>
+    Hajji<span>Apps</span>
+  </a>
+  <div class="nav-right">
+    <a class="nav-email" href="mailto:abdelkarim.hujji@gmail.com">abdelkarim.hujji@gmail.com</a>
+    <span class="nav-tag">Support Center</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow"><div class="eyebrow-dot"></div> Official Support · 2026</div>
+    <h1>Help is always<br><span class="grad">one tap away.</span></h1>
+    <p>Everything you need — fast answers, privacy details, and a direct line to us. We're here for you.</p>
+    <div class="hero-cta">
+      <a href="mailto:abdelkarim.hujji@gmail.com" class="btn btn-dark">✉️ &nbsp;Email Us</a>
+      <a href="#faq" class="btn btn-ghost">Browse FAQ</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-num">24h</div><div class="stat-label">Avg. response time</div></div>
+      <div class="stat-card dark"><div class="stat-num">100%</div><div class="stat-label">Issues resolved</div></div>
+      <div class="stat-card"><div class="stat-num">iOS</div><div class="stat-label">App Store trusted</div></div>
+      <div class="stat-card"><div class="stat-num">Free</div><div class="stat-label">Support, always</div></div>
+    </div>
+    <div class="status-bar">
+      <div class="status-dot-wrap"><div class="status-dot"></div></div>
+      <div>
+        <div class="status-text-main">All systems operational</div>
+        <div class="status-text-sub">No issues reported · Updated just now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Support Cards -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-title">How can we help?</div>
+    <div class="section-sub">Choose the support channel that fits your need</div>
+  </div>
+  <div class="support-grid">
+    <div class="support-card c-email">
+      <div class="accent-bar"></div>
+      <div class="icon-wrap">📬</div>
+      <h3>Email Support</h3>
+      <p>Got a bug, a billing question, or just need help? Send us a message and we'll respond personally within 24 hours.</p>
+      <a href="mailto:abdelkarim.hujji@gmail.com" class="card-btn">Contact Us →</a>
+    </div>
+    <div class="support-card c-privacy">
+      <div class="accent-bar"></div>
+      <div class="icon-wrap">🛡️</div>
+      <h3>Privacy Policy</h3>
+      <p>We believe in full transparency. Read how your data is collected, used, and protected — clearly, no legalese.</p>
+      <button onclick="openModal('privacy')" class="card-btn">View Policy →</button>
+    </div>
+    <div class="support-card c-terms">
+      <div class="accent-bar"></div>
+      <div class="icon-wrap">📋</div>
+      <h3>Terms of Use</h3>
+      <p>Our terms are fair, simple, and designed to protect both you and us. Read them anytime.</p>
+      <button onclick="openModal('terms')" class="card-btn">Read Terms →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Features -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-title">Why HajjiApps?</div>
+    <div class="section-sub">Built with care for every user</div>
+  </div>
+  <div class="features-strip">
+    <div class="feature-item"><div class="feature-emoji">⚡️</div><div class="feature-title">Fast Responses</div><div class="feature-desc">We reply within 24 hours on weekdays — often much faster.</div></div>
+    <div class="feature-item"><div class="feature-emoji">🔒</div><div class="feature-title">Privacy First</div><div class="feature-desc">We collect only what we need. Your data is never sold.</div></div>
+    <div class="feature-item"><div class="feature-emoji">🍎</div><div class="feature-title">App Store Trusted</div><div class="feature-desc">All apps reviewed and approved by Apple for quality.</div></div>
+    <div class="feature-item"><div class="feature-emoji">💬</div><div class="feature-title">Human Support</div><div class="feature-desc">You talk to a real person, not a bot. Every single time.</div></div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="section" id="faq">
+  <div class="section-head">
+    <div class="section-title">Frequently Asked</div>
+    <div class="section-sub">Quick answers to common questions</div>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item"><div class="faq-q">How long until I get a reply? <div class="faq-toggle">+</div></div><div class="faq-a">We aim to respond within 24–48 hours on business days. Write "URGENT" in your subject for priority responses.</div></div>
+    <div class="faq-item"><div class="faq-q">How do I get a refund? <div class="faq-toggle">+</div></div><div class="faq-a">App Store purchases are managed by Apple. Visit Apple's "Report a Problem" page, or email us and we'll guide you.</div></div>
+    <div class="faq-item"><div class="faq-q">Do you collect personal data? <div class="faq-toggle">+</div></div><div class="faq-a">Only what's strictly necessary. Read our Privacy Policy for a full, transparent breakdown of everything we use.</div></div>
+    <div class="faq-item"><div class="faq-q">How do I report a bug? <div class="faq-toggle">+</div></div><div class="faq-a">Email us your device model, iOS version, and steps to reproduce. A screenshot or screen recording helps a lot!</div></div>
+    <div class="faq-item"><div class="faq-q">Are your apps free? <div class="faq-toggle">+</div></div><div class="faq-a">Most apps are free to download with optional in-app purchases for premium features. Check each app's App Store page.</div></div>
+    <div class="faq-item"><div class="faq-q">Can I request a feature? <div class="faq-toggle">+</div></div><div class="faq-a">Absolutely! We love user ideas. Send your suggestion to our support email — it may appear in a future update.</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <div>
+      <div class="cta-title">Still have a <span>question?</span></div>
+      <div class="cta-desc">Drop us a message — we read every single one.</div>
+    </div>
+    <a href="mailto:abdelkarim.hujji@gmail.com" class="btn btn-amber">✉️ &nbsp;Send Email</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Abdelkarim Hajji. All rights reserved.</span>
+    <span class="sep">|</span>
+    <a href="mailto:abdelkarim.hujji@gmail.com">abdelkarim.hujji@gmail.com</a>
+    <span class="sep">|</span>
+    <a href="#" onclick="openModal('privacy');return false;">Privacy Policy</a>
+    <span class="sep">|</span>
+    <a href="#" onclick="openModal('terms');return false;">Terms of Use</a>
+  </div>
+</footer>
+
+<!-- ── Privacy Modal ── -->
+<div class="modal-overlay" id="modal-privacy">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon blue">🛡️</div>
+        <div>
+          <div class="modal-title">Privacy Policy</div>
+          <div class="modal-date">Last updated: March 20, 2026</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('privacy')">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('privacy',0,this)">Overview</button>
+      <button class="modal-tab" onclick="switchTab('privacy',1,this)">Data We Collect</button>
+      <button class="modal-tab" onclick="switchTab('privacy',2,this)">Your Rights</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Tab 0: Overview -->
+      <div class="tab-panel active">
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">1</span> Introduction</div>
+          <div class="doc-p">HajjiApps is committed to protecting your privacy. This Privacy Policy explains how Abdelkarim Hajji handles information in connection with iOS applications published on the Apple App Store under the HajjiApps name.</div>
+          <div class="doc-highlight">Your privacy matters. HajjiApps collects only the minimum data needed to operate, and your personal information is never sold or shared with advertisers.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">2</span> Who This Applies To</div>
+          <div class="doc-p">This policy applies to anyone who downloads, installs, or uses any application developed and published by Abdelkarim Hajji. By using any HajjiApps application, you agree to the practices described in this document.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">3</span> How to Contact Us</div>
+          <div class="doc-p">For any privacy-related questions, requests, or concerns, please reach out directly at <strong>abdelkarim.hujji@gmail.com</strong>. All privacy inquiries are handled personally and responded to within 5 business days.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">4</span> Policy Updates</div>
+          <div class="doc-p">This policy may be updated from time to time to reflect changes in our apps or legal requirements. Any significant update will be noted in the app's release notes on the App Store. Continued use of the app after an update means you accept the revised policy.</div>
+        </div>
+      </div>
+
+      <!-- Tab 1: Data We Collect -->
+      <div class="tab-panel">
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">1</span> Information You Share With Us</div>
+          <div class="doc-p">When you reach out to support, you may voluntarily provide:</div>
+          <ul class="doc-ul">
+            <li>Your email address, used solely to respond to your inquiry</li>
+            <li>A description of your issue or feedback</li>
+            <li>Device details such as model or iOS version, if relevant to your request</li>
+          </ul>
+          <div class="doc-p">This information is used only to help you and is never shared with third parties.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">2</span> Automatically Collected Data</div>
+          <div class="doc-p">To improve app stability and user experience, our apps may collect anonymised technical data, including:</div>
+          <ul class="doc-ul">
+            <li>Crash reports and error logs generated automatically by iOS</li>
+            <li>General feature usage statistics to understand which parts of the app are most useful</li>
+            <li>Device type and operating system version</li>
+          </ul>
+          <div class="doc-highlight">All automatically collected data is fully anonymised. It cannot be linked back to you as an individual in any way.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">3</span> What We Never Collect</div>
+          <ul class="doc-ul">
+            <li>Your real name, phone number, or physical address</li>
+            <li>Your location or GPS data</li>
+            <li>Your contacts, photos, or files unless explicitly required by a specific app feature you activate</li>
+            <li>Any data for advertising or marketing purposes</li>
+          </ul>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">4</span> Apple Services</div>
+          <div class="doc-p">Some apps use Apple's built-in frameworks such as StoreKit for in-app purchases. These are governed by Apple's own Privacy Policy. HajjiApps does not have access to your payment or billing information — all transactions are handled directly by Apple.</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Your Rights -->
+      <div class="tab-panel">
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">1</span> Access Your Data</div>
+          <div class="doc-p">You have the right to ask what personal data, if any, HajjiApps holds about you. Simply send an email to abdelkarim.hujji@gmail.com and we will provide a clear answer within 30 days.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">2</span> Delete Your Data</div>
+          <div class="doc-p">You can request the deletion of any personal data associated with you at any time. This includes any support correspondence stored on our end. We will confirm deletion within 30 days of your request.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">3</span> How Long We Keep Data</div>
+          <div class="doc-p">Support emails are kept for up to 12 months in case of follow-up questions, then permanently deleted. Anonymised technical data has no defined retention limit since it cannot identify any individual.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">4</span> Children</div>
+          <div class="doc-p">HajjiApps applications are not intended for children under the age of 13. No data is knowingly collected from children. If you are a parent or guardian and believe your child has submitted personal information, contact us immediately and we will delete it without delay.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">5</span> No Data Sales</div>
+          <div class="doc-highlight">HajjiApps does not sell, rent, or trade your personal information to any third party. This is a firm commitment with no exceptions.</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <div class="modal-footer-text">Questions? <a href="mailto:abdelkarim.hujji@gmail.com">abdelkarim.hujji@gmail.com</a></div>
+      <button onclick="closeModal('privacy')" class="btn btn-dark btn-sm">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Terms Modal ── -->
+<div class="modal-overlay" id="modal-terms">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon green">📋</div>
+        <div>
+          <div class="modal-title">Terms of Use</div>
+          <div class="modal-date">Last updated: March 20, 2026</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('terms')">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('terms',0,this)">General</button>
+      <button class="modal-tab" onclick="switchTab('terms',1,this)">Usage Rules</button>
+      <button class="modal-tab" onclick="switchTab('terms',2,this)">Liability</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Tab 0: General -->
+      <div class="tab-panel active">
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">1</span> Acceptance of Terms</div>
+          <div class="doc-p">By downloading, installing, or using any application published by Abdelkarim Hajji on the Apple App Store, you agree to these Terms of Use. If you do not agree, please do not use the app.</div>
+          <div class="doc-highlight">These terms are kept simple and fair. They exist to protect both you as a user and HajjiApps as the developer — nothing more.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">2</span> License to Use</div>
+          <div class="doc-p">HajjiApps grants you a personal, non-exclusive, non-transferable, and revocable license to use the app on any Apple device you own or control, in accordance with Apple's App Store Terms of Service and these terms.</div>
+          <div class="doc-p">This license does not transfer any ownership of the app or its contents to you. All rights not expressly granted here are reserved by Abdelkarim Hajji.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">3</span> In-App Purchases</div>
+          <div class="doc-p">Some apps offer optional in-app purchases or subscriptions to unlock additional features. All payments are processed securely by Apple through the App Store. HajjiApps does not store or process any payment or card information directly.</div>
+          <div class="doc-p">To manage, cancel, or request a refund for a subscription, go to your iPhone Settings → Apple ID → Subscriptions, or visit Apple's Report a Problem page.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">4</span> Changes to Terms</div>
+          <div class="doc-p">These terms may be updated to reflect changes in the app or applicable law. Continued use of the app after an update means you accept the new terms. We will note significant changes in the App Store release notes.</div>
+        </div>
+      </div>
+
+      <!-- Tab 1: Usage Rules -->
+      <div class="tab-panel">
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">1</span> Acceptable Use</div>
+          <div class="doc-p">You are welcome to use HajjiApps applications for personal, lawful purposes. The apps are designed to be helpful tools and should be used in the spirit they were intended.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">2</span> Things You Must Not Do</div>
+          <div class="doc-p">When using any HajjiApps application, you agree not to:</div>
+          <ul class="doc-ul">
+            <li>Attempt to reverse engineer, decompile, or extract the source code of any app</li>
+            <li>Use the app to engage in illegal, harmful, or abusive activity</li>
+            <li>Try to bypass, damage, or disrupt any security features of the app</li>
+            <li>Copy, reproduce, or redistribute any part of the app without written permission</li>
+            <li>Impersonate HajjiApps or misrepresent any association with Abdelkarim Hajji</li>
+            <li>Use the app for commercial resale without explicit written authorisation</li>
+          </ul>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">3</span> Intellectual Property</div>
+          <div class="doc-p">All content within HajjiApps applications — including but not limited to app design, icons, code, text, and graphics — is the exclusive intellectual property of Abdelkarim Hajji and is protected by copyright and applicable law. Using the app does not grant you any rights over this content.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">4</span> App Updates</div>
+          <div class="doc-p">HajjiApps may release updates at any time to improve performance, add features, fix bugs, or address security issues. Keeping the app updated is recommended and may occasionally be required for the app to function correctly.</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Liability -->
+      <div class="tab-panel">
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">1</span> No Warranty</div>
+          <div class="doc-p">HajjiApps applications are provided on an "as is" and "as available" basis. While every effort is made to ensure a high-quality, reliable experience, no guarantee is made that the apps will always be error-free, uninterrupted, or perfectly suited to every user's needs.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">2</span> Limitation of Liability</div>
+          <div class="doc-p">To the maximum extent permitted by applicable law, Abdelkarim Hajji is not liable for any indirect, incidental, special, or consequential damages resulting from your use of — or inability to use — any HajjiApps application.</div>
+          <div class="doc-highlight">In any case, the maximum liability of HajjiApps to you will not exceed the total amount you paid for the specific app or purchase that gave rise to the claim.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">3</span> Termination</div>
+          <div class="doc-p">HajjiApps reserves the right to discontinue, modify, or restrict access to any application at any time. If you violate these terms, your right to use the app may be terminated immediately. You may stop using any app at any time simply by deleting it from your device.</div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h"><span class="doc-h-num">4</span> Governing Law</div>
+          <div class="doc-p">These Terms of Use are governed by the laws of the Kingdom of Morocco. Any disputes arising from the use of HajjiApps applications will be subject to the jurisdiction of the courts located in Tangier, Morocco, unless local consumer protection laws in your country require otherwise.</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <div class="modal-footer-text">Questions? <a href="mailto:abdelkarim.hujji@gmail.com">abdelkarim.hujji@gmail.com</a></div>
+      <button onclick="closeModal('terms')" class="btn btn-dark btn-sm">Got it</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Modal
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Close on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => {
+        m.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+
+  // Tab switching
+  function switchTab(modalId, tabIndex, btn) {
+    const modal = document.getElementById('modal-' + modalId);
+    modal.querySelectorAll('.modal-tab').forEach((t,i) => t.classList.toggle('active', i === tabIndex));
+    modal.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active', i === tabIndex));
+  }
+</script>
+</body>
+</html>
